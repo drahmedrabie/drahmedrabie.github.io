@@ -92,6 +92,21 @@ footer a:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 footer .lbl{color:#a9bfd2;font-size:14px}
 .fine{font-size:13.5px;color:#a9bfd2;margin:18px 0 0;line-height:1.9}
 
+
+/* portrait */
+.hero-grid{display:flex;gap:22px;align-items:center}
+.hero-text{min-width:0}
+.hero-photo{flex:none;width:112px;height:112px;border-radius:24px;object-fit:cover;object-position:50% 30%;
+  border:2px solid rgba(255,255,255,.45);box-shadow:0 8px 22px rgba(0,0,0,.28);background:#0d2540}
+.about-photo{float:right;width:180px;height:180px;object-fit:cover;object-position:50% 30%;
+  border-radius:16px;border:1px solid var(--line);margin:4px 0 12px 18px}
+.about::after{content:"";display:block;clear:both}
+@media(max-width:640px){
+  .hero-grid{flex-direction:column;align-items:flex-start;gap:14px}
+  .hero-photo{width:92px;height:92px;border-radius:20px}
+  .about-photo{width:112px;height:112px;border-radius:14px;margin-left:14px}
+}
+
 @media(min-width:560px){
   .services{grid-template-columns:1fr 1fr}
 }
@@ -111,11 +126,16 @@ footer .lbl{color:#a9bfd2;font-size:14px}
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">بني سويف · دنديل · إهناسيا</p>
-    <h1>د. أحمد ربيع عبدالتواب</h1>
-    <p class="role">أخصائي جراحة الأطفال والجراحة العامة</p>
-    <p class="role2">مدرس مساعد جراحة الأطفال · باحث دكتوراه جراحة الأطفال</p>
-    <a class="btn btn-light" href="#clinics">مواعيد العيادات وأرقام الحجز</a>
+    <div class="hero-grid">
+      <img class="hero-photo" src="photo.jpg" alt="صورة شخصية للدكتور أحمد ربيع عبدالتواب" width="112" height="112" decoding="async">
+      <div class="hero-text">
+        <p class="eyebrow">بني سويف · دنديل · إهناسيا</p>
+        <h1>د. أحمد ربيع عبدالتواب</h1>
+        <p class="role">أخصائي جراحة الأطفال والجراحة العامة</p>
+        <p class="role2">مدرس مساعد جراحة الأطفال · باحث دكتوراه جراحة الأطفال</p>
+        <a class="btn btn-light" href="#clinics">مواعيد العيادات وأرقام الحجز</a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -124,9 +144,11 @@ footer .lbl{color:#a9bfd2;font-size:14px}
     <div class="wrap">
       <h2>عن الدكتور</h2>
       <div class="about">
-        <p>أخصائي جراحة الأطفال والجراحة العامة. أتعامل مع الحالات الجراحية عند الأطفال: الفتق الإربي والسري، اللسان المربوط، الطهارة، الماء على الخصية والقيلة المنوية، وجراحات البطن الطارئة.</p>
-        <p>تخرجت في كلية الطب عام 2017، وحصلت على الماجستير في الجراحة العامة، وأنا الآن مدرس مساعد جراحة الأطفال وباحث دكتوراه جراحة الأطفال.</p>
-        <p>أشرح لكل أسرة الحالة والخطة بلغة واضحة، وأتابع المريض قبل العملية وبعدها.</p>
+        <img class="about-photo" src="photo.jpg" alt="صورة شخصية للدكتور أحمد ربيع عبدالتواب" width="180" height="180" loading="lazy" decoding="async">
+        <p>د. أحمد ربيع عبدالتواب، أخصائي جراحة الأطفال والجراحة العامة.</p>
+        <p>تخرج في كلية الطب عام ٢٠١٧، واستكمل تدريبه في الجراحة العامة حتى نال درجة الماجستير، ثم انتقل إلى قسم جراحة الأطفال، حيث يعمل الآن مدرسًا مساعدًا لطلاب الطب، وباحثًا في درجة الدكتوراه.</p>
+        <p>يغطي عمله الحالات الجراحية الشائعة عند الأطفال مثل الفتق الإربي والسري، واللسان المربوط، والطهارة، والماء على الخصية والقيلة المنوية، إضافة إلى جراحات البطن الطارئة، ويشارك في قوائم العمليات المناوبة والإشراف على الأطباء المقيمين.</p>
+        <p>ويحرص على أن تفهم كل أسرة طبيعة الحالة وخطة العلاج قبل الجراحة، وأن يتابع المريض بعدها حتى تمام الشفاء.</p>
         <ul class="chips">
           <li>تخرج 2017</li>
           <li>ماجستير الجراحة العامة</li>
@@ -268,6 +290,8 @@ footer .lbl{color:#a9bfd2;font-size:14px}
   "@type": "Physician",
   "name": "د. أحمد ربيع عبدالتواب",
   "alternateName": "Dr. Ahmed Rabie Abdel Tawab",
+  "url": "https://drahmedrabie.github.io/",
+  "image": "https://drahmedrabie.github.io/photo.jpg",
   "description": "أخصائي جراحة الأطفال والجراحة العامة، مدرس مساعد جراحة الأطفال وباحث دكتوراه جراحة الأطفال. عيادات في بني سويف ودنديل وإهناسيا.",
   "medicalSpecialty": ["Pediatric", "Surgical"],
   "knowsLanguage": ["ar", "en"],
