@@ -72,6 +72,27 @@ h2{font-size:clamp(21px,5.2vw,28px);margin:0 0 6px;line-height:1.4}
 .svc h3{margin:0 0 4px;font-size:17px;line-height:1.6}
 .svc p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
 
+/* videos */
+.videos{display:grid;gap:16px}
+.video{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column}
+.video-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;padding:0;
+  cursor:pointer;overflow:hidden;font:inherit;
+  background:linear-gradient(150deg,#12314f 0%,#1b4468 60%,#1d4e63 100%)}
+.video-thumb:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+.video-play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.94);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.video-play svg{width:22px;height:22px;fill:var(--navy);transform:translateX(2px)}
+.video-thumb-empty{background:#eef4f7;border:1px dashed #c9dbe6;cursor:default}
+.video-thumb-empty .video-play{background:#fff;box-shadow:none;border:1px solid #d8e6ee}
+.video-thumb-empty .video-play svg{fill:#8299a9}
+.video-title{margin:12px 0 2px;font-size:17px;line-height:1.6}
+.video-desc{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7}
+.video-empty .video-title{color:#3b4653}
+.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block;background:#000}
+.videos-note{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.8}
+@media(min-width:640px){.videos{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.videos{grid-template-columns:repeat(3,1fr)}}
+
 /* faq */
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 18px}
 .faq summary{cursor:pointer;font-weight:700;padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;list-style:none;line-height:1.7}
@@ -222,6 +243,38 @@ footer .lbl{color:#a9bfd2;font-size:14px}
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>فيديوهات</h2>
+      <p class="lead">شرح مبسط لحالات جراحية ونتايجها.</p>
+      <div class="videos">
+
+        <article class="video video-empty">
+          <div class="video-thumb video-thumb-empty" aria-hidden="true">
+            <span class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <h3 class="video-title">الفيديوهات جاية قريب</h3>
+          <p class="video-desc">هنا هتلاقي شرح مبسط لحالات ونتايجها، بالفيديو.</p>
+        </article>
+
+        <!-- ================== فيديو جديد: انسخ من هنا ==================
+             بدّل التلاتة: العنوان، سطر الوصف، والـ ID.
+             الـ ID هو الجزء اللي بعد v= في لينك يوتيوب.
+             مثال: https://www.youtube.com/watch?v=AbCdEf12345  ←  الـ ID = AbCdEf12345
+        <article class="video">
+          <button class="video-thumb" type="button" data-video-id="AbCdEf12345" aria-label="تشغيل الفيديو: عنوان الفيديو">
+            <span class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <h3 class="video-title">عنوان الفيديو</h3>
+          <p class="video-desc">سطر واحد بيوصف الفيديو.</p>
+        </article>
+        ================== لحد هنا ================== -->
+
+      </div>
+      <p class="videos-note">الفيديوهات للتعريف العام فقط: مفيش فيها أي تفاصيل عن مرضى أو حالات شخصية.</p>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap faq">
       <h2>أسئلة بتتكرر</h2>
@@ -283,6 +336,27 @@ footer .lbl{color:#a9bfd2;font-size:14px}
     <p class="fine">د. أحمد ربيع عبدالتواب — أخصائي جراحة الأطفال والجراحة العامة. الصفحة دي للتعريف بالعيادات والخدمات، ومش بديل عن الكشف أو الاستشارة الطبية.</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var cards = document.querySelectorAll('.video-thumb[data-video-id]');
+  Array.prototype.forEach.call(cards, function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-video-id');
+      if(!id) return;
+      var frame = document.createElement('iframe');
+      frame.className = 'video-frame';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1';
+      frame.title = btn.getAttribute('aria-label') || 'فيديو';
+      frame.loading = 'lazy';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      btn.parentNode.replaceChild(frame, btn);
+    });
+  });
+})();
+</script>
 
 <script type="application/ld+json">
 {
