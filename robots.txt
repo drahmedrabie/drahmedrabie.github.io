@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drahmedrabie.github.io/sitemap.xml
