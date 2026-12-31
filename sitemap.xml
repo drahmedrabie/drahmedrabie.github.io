@@ -7,13 +7,13 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://drahmedrabie.github.io/inguinal-hernia-emergency/</loc>
+    <loc>https://drahmedrabie.github.io/circumcision/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drahmedrabie.github.io/circumcision/</loc>
+    <loc>https://drahmedrabie.github.io/inguinal-hernia-emergency/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
@@ -63,6 +63,30 @@
   <url>
     <loc>https://drahmedrabie.github.io/fever-before-surgery/</loc>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drahmedrabie.github.io/pediatric-surgeon-beni-suef/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drahmedrabie.github.io/inguinal-hernia/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drahmedrabie.github.io/pediatric-surgeon-ehnasia/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drahmedrabie.github.io/pediatric-surgeon-dandil/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
